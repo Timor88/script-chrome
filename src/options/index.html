@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Script Chrome - 设置</title>
+</head>
+<body>
+  <img class="tide" src="/tide.svg" alt="">
+  <div class="settings-frame">
+    <aside id="navigation"></aside>
+    <main>
+      <div id="preferences"></div>
+    <!-- API Config -->
+    <div class="tab-content" id="tab-api">
+      <div class="card">
+        <h2>AI 服务配置</h2>
+        <div class="form-group">
+          <label for="ai-provider">AI 提供商</label>
+          <select id="ai-provider">
+            <option value="openai">OpenAI</option>
+            <option value="deepseek">DeepSeek</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="api-key">API Key</label>
+          <input type="password" id="api-key" placeholder="输入 API Key">
+        </div>
+        <div class="form-group" id="openai-fields">
+          <label for="openai-model">Model</label>
+          <input type="text" id="openai-model" placeholder="gpt-4o-mini" value="gpt-4o-mini">
+        </div>
+        <div class="form-group">
+          <label for="base-url">Base URL</label>
+          <input type="text" id="base-url" placeholder="https://api.openai.com/v1">
+        </div>
+        <button class="btn btn-primary" id="save-api-config">保存配置</button>
+      </div>
+    </div>
+
+    <!-- Custom Scripts -->
+    <div class="tab-content" id="tab-scripts">
+      <div class="card">
+        <h2>自定义脚本管理</h2>
+        <button class="btn btn-primary" id="add-script">+ 新建脚本</button>
+        <button class="btn btn-secondary" id="load-builtin-scripts">加载内置脚本</button>
+        <button class="btn btn-secondary" id="import-scripts">导入脚本</button>
+        <button class="btn btn-secondary" id="export-scripts">导出所有脚本</button>
+        <div class="script-list" id="script-list">
+          <p class="muted text-center p-6">暂无自定义脚本</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-history">
+      <div class="card">
+        <div class="row">
+          <h2>最近处理记录</h2>
+          <label><input type="checkbox" id="history-enabled" disabled>保存处理记录</label>
+        </div>
+        <p class="note">默认关闭。开启后在本机保留最近 50 条文本结果，可能包含敏感内容。跳过图片、无痕窗口和超过 16,000 字符的结果。关闭时清空全部记录。</p>
+        <div class="row">
+          <span id="history-status" class="muted" role="status"></span>
+          <button class="btn remove" id="clear-history" disabled>清空记录</button>
+        </div>
+        <div id="history-list"></div>
+        <template id="history-entry">
+          <article class="entry">
+            <div class="row">
+              <div><strong></strong><time></time></div>
+              <div class="row">
+                <button class="btn btn-secondary copy">复制</button>
+                <button class="btn remove">删除</button>
+              </div>
+            </div>
+            <pre></pre>
+          </article>
+        </template>
+      </div>
+    </div>
+
+    <!-- General -->
+    <div class="tab-content" id="tab-general">
+      <div class="card">
+        <h2>通用设置</h2>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="show-loading" checked>
+            处理时显示加载动画
+          </label>
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="auto-copy" checked>
+            自动复制处理结果到剪贴板
+          </label>
+        </div>
+        <button class="btn btn-primary" id="save-general">保存设置</button>
+      </div>
+    </div>
+    </main>
+  </div>
+
+  <!-- Script Editor Modal -->
+  <div class="modal-overlay hidden" id="script-modal">
+    <div class="modal">
+      <h2 id="modal-title">新建脚本</h2>
+      <div class="form-group">
+        <label for="script-name">脚本名称</label>
+        <input type="text" id="script-name" placeholder="我的脚本">
+      </div>
+      <div class="form-group">
+        <label for="script-desc">描述</label>
+        <input type="text" id="script-desc" placeholder="脚本功能描述">
+      </div>
+      <div class="form-group">
+        <label for="script-type">类型</label>
+        <select id="script-type">
+          <option value="text">文本处理</option>
+          <option value="image">图片处理</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="script-code">脚本代码</label>
+        <textarea id="script-code" rows="12" placeholder="async function process(ctx) {
+  // ctx.input - 选中的文本或图片URL
+  // ctx.returnText(text) - 返回文本结果
+  // ctx.returnImage(dataUrl, filename) - 返回图片结果
+
+  const result = ctx.input;
+  ctx.returnText(result);
+}"></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn btn-secondary" id="cancel-script">取消</button>
+        <button class="btn btn-primary" id="save-script">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" role="status" id="toast"></div>
+
+  <script type="module" src="./options.ts"></script>
+</body>
+</html>

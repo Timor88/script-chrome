@@ -1,0 +1,101 @@
+{
+  "manifest_version": 3,
+  "name": "Script Chrome",
+  "version": "1.0.3",
+  "description": "文本编解码、二维码生成与识别、AI 链接清洗和图片 OCR，支持自定义快捷键和可选的本地历史记录。",
+  "commands": {
+    "auto-decode": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "快捷键 1 · 默认自动识别解码选中文本"
+    },
+    "qr-generate": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q"
+      },
+      "description": "快捷键 2 · 默认为选中文本或当前网址生成二维码"
+    },
+    "qr-scan": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "快捷键 3 · 默认识别网页可见区域的二维码"
+    },
+    "open-history": {
+      "description": "快捷键 4 · 默认打开最近处理记录"
+    },
+    "json-format": {
+      "description": "快捷键 5 · 默认格式化选中的 JSON"
+    },
+    "text-stats": {
+      "description": "快捷键 6 · 默认统计选中文本"
+    },
+    "base64-encode": {
+      "description": "快捷键 7 · 默认Base64 编码选中文本"
+    },
+    "base64-decode": {
+      "description": "快捷键 8 · 默认Base64 解码选中文本"
+    },
+    "url-encode": {
+      "description": "快捷键 9 · 默认URL 编码选中文本"
+    },
+    "url-decode": {
+      "description": "快捷键 10 · 默认URL 解码选中文本"
+    },
+    "toggle-page-decode": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "快捷键 11 · 默认识别本页编码文本"
+    }
+  },
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "storage",
+    "offscreen",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://api.deepseek.com/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background/index.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content/index.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_page": "src/options/index.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline'"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

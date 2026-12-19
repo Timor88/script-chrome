@@ -1,0 +1,52 @@
+@import "tailwindcss" source("../");
+
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color-scheme: light dark;
+  color: light-dark(#112f49, #f2f8ff);
+  background: light-dark(#e2f5ff, #081a35);
+  --muted: light-dark(#37546b, #c0d6ec);
+  --line: light-dark(#17456228, #ceeeff30);
+  --ink: light-dark(#005b67, #80f5ea);
+  --accent: light-dark(#00776f, #63e4d5);
+  --rim: light-dark(#ffffffbd, #ecf8ff40);
+  --gleam: light-dark(#ffffffed, #efffff5c);
+  --surface: linear-gradient(136deg, light-dark(#ffffffe0,#142a47c9), light-dark(#f6fdff98,#0a203a9c) 65%, light-dark(#f6faffbd,#12254ac9));
+  --edge: inset 0 1px 1px var(--gleam), inset 1px 0 2px var(--rim), inset 0 -1px 2px var(--rim),
+    0 1px 3px #14245317, 0 14px 38px -12px #13295340, 0 34px 76px -34px #284c8733;
+  --inlay: light-dark(#ffffff69, #0a193749);
+  --hover: light-dark(#ffffff94, #cfedff21);
+  --control: light-dark(#ffffff96,#09203eb5);
+  --key: light-dark(#fff, #34506c);
+  --focus: light-dark(#075ac3,#80cdff);
+}
+
+body {font-size:14px;line-height:1.5;isolation:isolate}
+/* Keep the artwork in the DOM so clear glass can sample it, including on scroll. */
+.tide {position:fixed;inset:0;width:100%;height:100%;z-index:-1;user-select:none;pointer-events:none}
+
+.brand {display:flex;gap:12px;align-items:center;font-weight:700;font-size:17px;letter-spacing:-.03em}
+.brand img {border-radius:12px;box-shadow:0 1px 3px #15395424,0 6px 14px #2a417626}
+.brand small, .feature-row small {display:block;font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:2px}
+button,select,label:has(input[type=checkbox]),input[type=checkbox] {cursor:pointer}
+button:disabled,input:disabled {cursor:default;opacity:.55}
+:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+input[type=checkbox] {accent-color:var(--accent)}
+.feature-row {display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+kbd {
+  border:1px solid var(--rim);border-radius:10px;padding:5px 10px;
+  background:linear-gradient(150deg,var(--key),var(--control));color:var(--ink);
+  font:650 13px/1.35 system-ui;letter-spacing:.02em;overflow-wrap:anywhere;
+  box-shadow:inset 0 1px var(--gleam),0 2px 0 var(--line),0 3px 7px #132e5314;
+}
+.glass-primary {background-color:#00726f;color:white;box-shadow:inset 0 1px 2px #ffffff78,0 5px 14px #003f5630}
+@media (prefers-reduced-motion:reduce) {*, *:before, *:after {transition:none!important;animation:none!important}}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors:active) {
+  .tide {display:none}
+  [data-glass-host] canvas {display:none}
+  body [data-glass-host][data-glass-ready] {
+    color:ButtonText;background:ButtonFace!important;border:1px solid ButtonText!important;
+  }
+  nav a[aria-current], [role=radio][aria-checked=true] {text-decoration:underline;text-underline-offset:4px}
+  :root {--surface:light-dark(white,#0c2035);--control:var(--surface);--inlay:var(--surface);--muted:currentColor}
+}
