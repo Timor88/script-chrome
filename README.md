@@ -2,9 +2,11 @@
 
 在 Chrome 和 Edge 里直接处理网页上的编码文本和二维码。选中一段文字可以逐层解码，按 **Alt + Shift + P** 可以一次找出整页的编码片段，在原文旁查看结果。
 
-**v1.0.3** · Manifest V3 · 文本编解码和二维码工具在本机运行 · 最近处理记录默认关闭
+**[下载最新版](https://github.com/Timor88/script-chrome/releases/latest)** · [直接下载 v1.0.3 扩展包（ZIP）](https://github.com/Timor88/script-chrome/releases/download/v1.0.3/script-chrome-v1.0.3.zip) · [免编译安装](#安装)
 
-[安装](#安装) · [快速体验](#快速体验) · [快捷键](#快捷键) · [右键菜单](#右键菜单) · [数据与隐私](#数据与隐私) · [开发与测试](#开发与测试)
+文本编解码和二维码工具在本机运行，最近处理记录默认关闭。
+
+[快速体验](#快速体验) · [快捷键](#快捷键) · [右键菜单](#右键菜单) · [数据与隐私](#数据与隐私) · [开发与测试](#开发与测试)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/menus-dark.png">
@@ -15,6 +17,21 @@
 
 ## 安装
 
+### 免编译安装（推荐）
+
+Chrome 和 Edge 使用同一个扩展包，无需安装 Git、Node.js 或 npm。
+
+1. 打开[最新版发布页](https://github.com/Timor88/script-chrome/releases/latest)，在 **Assets** 中下载以 `script-chrome-v` 开头的 ZIP 扩展包，例如 [script-chrome-v1.0.3.zip](https://github.com/Timor88/script-chrome/releases/download/v1.0.3/script-chrome-v1.0.3.zip)。`Source code` 是源码，`.sha256` 是校验文件。
+2. 将 ZIP 解压到固定位置。浏览器会从这个文件夹加载扩展，安装后请勿移动或删除它。
+3. 在地址栏输入 `chrome://extensions/`（Chrome）或 `edge://extensions/`（Edge），开启「开发者模式」。
+4. 点击「加载已解压的扩展程序」，选择解压后能直接看到 **`manifest.json`** 的文件夹。
+5. 刷新安装前已打开的网页。在工具栏固定 Script Chrome，点击扩展图标即可查看快捷键或进入设置。
+
+**更新已安装的扩展**　从[最新版发布页](https://github.com/Timor88/script-chrome/releases/latest)下载新扩展包，将解压后的文件覆盖到原安装目录。确认 `manifest.json` 仍在原位置，然后在扩展管理页点击 Script Chrome 的「重新加载」，再刷新目标网页。
+
+<details>
+<summary>从源码构建（开发者）</summary>
+
 准备好 Git、Node.js（推荐 22.12 或更高版本）和 npm。在终端运行以下命令。
 
 ```bash
@@ -24,11 +41,11 @@ npm ci
 npm run build
 ```
 
-1. 打开 `chrome://extensions/` 或 `edge://extensions/`，开启「开发者模式」。
-2. 选择「加载已解压的扩展程序」，打开项目中的 **`dist/`** 目录。该目录由构建命令生成，里面应有 `manifest.json`。
-3. 刷新安装前已打开的网页。在浏览器工具栏固定 Script Chrome，即可从弹窗查看实际快捷键或进入设置。
+按上方第 3–5 步操作，加载构建生成的 **`dist/`** 目录。
 
-**更新已有安装**　在项目目录依次运行 `git pull --ff-only`、`npm ci` 和 `npm run build`。回到扩展管理页，点击 Script Chrome 的「重新加载」，再刷新要使用的网页。
+更新源码版时，在项目目录依次运行 `git pull --ff-only`、`npm ci` 和 `npm run build`。回到扩展管理页，点击 Script Chrome 的「重新加载」，再刷新目标网页。
+
+</details>
 
 ## 快速体验
 
